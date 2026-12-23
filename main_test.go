@@ -998,7 +998,7 @@ func TestHelpIsAvailableAtRootAndSubcommand(t *testing.T) {
 func TestXLSXPercentageTokensFromHTML(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "preview.html")
-	html := `<table><tr><td>普通数值 95.0</td><td><span>95.0&nbsp;%</span></td><td>-12.5%</td></tr></table>`
+	html := `<table><tr><td>普通数值 95.0</td><td><span>95.0&nbsp;%</span></td><td>-12.5%</td><td><span class="spill-text" style="max-width:400pt">长说明含3%–5%及13.96%</span></td></tr></table>`
 	if err := os.WriteFile(path, []byte(html), 0o600); err != nil {
 		t.Fatal(err)
 	}

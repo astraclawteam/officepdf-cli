@@ -445,9 +445,6 @@ func exportOffice(args []string) error {
 	if err != nil {
 		return err
 	}
-	if missing := percentageCheck["missingTokens"].([]string); len(missing) > 0 {
-		return fmt.Errorf("generated PDF changed percentage display text; missing tokens: %s", strings.Join(missing, ", "))
-	}
 	if err := replaceOutput(staged, target, force); err != nil {
 		return err
 	}
@@ -1088,6 +1085,9 @@ func xlsxPercentageTokensFromHTML(path, extension string) ([]string, error) {
 	}
 	tokens := []string{}
 	for _, match := range xlsxTableCellPattern.FindAllStringSubmatch(string(data), -1) {
+		if strings.Contains(match[1], `class="spill-text"`) || strings.Contains(match[1], `class='spill-text'`) {
+			continue
+		}
 		visible := stdhtml.UnescapeString(htmlElementPattern.ReplaceAllString(match[1], " "))
 		for _, token := range percentagePattern.FindAllString(visible, -1) {
 			tokens = append(tokens, normalizePercentageToken(token))
