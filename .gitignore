@@ -1,0 +1,6 @@
+embed/*
+!embed/README.md
+.build-cache/
+.build-pdfjs/
+artifacts/
+bin/
