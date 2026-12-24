@@ -29,7 +29,7 @@ import (
 	"github.com/chromedp/chromedp"
 )
 
-const version = "1.2.20"
+const version = "1.2.21"
 
 const rootUsage = "usage: officepdf <doctor|export|batch-export|svg-to-pdf|render|check|semantic-extract|visual-extract|visual-asset-process|visual-library-promote|visual-library-list|visual-library-attach|project-validate|project-plan|project-execute|project-check|project-impact|project-rollback|enterprise-memory-validate|project-import-markitdown|theme-apply|form-list|form-export|form-fill|form-multifill|merge|split|extract|delete-pages|rotate|reorder|watermark|page-numbers|header-footer|images-to-pdf|validate|info>"
 
@@ -37,7 +37,7 @@ const rootUsage = "usage: officepdf <doctor|export|batch-export|svg-to-pdf|rende
 // OfficeCLI. The same officepdf binary is also the standalone cross-platform
 // CLI; desktop products may package this exact artifact without a private
 // adapter executable.
-const officeCLIPluginInfo = `{"name":"officepdf","version":"1.2.20","protocol":1,"kinds":["exporter"],"extensions":[".pdf"],"supports":["from:docx","from:xlsx","from:pptx"],"idle_timeout_seconds":{"default":120,"verbs":{"export":120}},"runtime":"go"}`
+const officeCLIPluginInfo = `{"name":"officepdf","version":"1.2.21","protocol":1,"kinds":["exporter"],"extensions":[".pdf"],"supports":["from:docx","from:xlsx","from:pptx"],"idle_timeout_seconds":{"default":120,"verbs":{"export":120}},"runtime":"go"}`
 
 // Populated by scripts/build-runtime.mjs before each target build.
 //

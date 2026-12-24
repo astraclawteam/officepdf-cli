@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = root;
 const embedDir = path.join(source, "embed");
 const buildCacheDir = path.join(source, ".build-cache");
-const officePdfVersion = "1.2.20";
+const officePdfVersion = "1.2.21";
 const outputRoot = path.join(root, "artifacts", "officepdf-runtime", officePdfVersion);
 const pdfjs = {
   version: "5.6.205",
